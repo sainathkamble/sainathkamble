@@ -58,49 +58,6 @@ function Desk() {
   )
 }
 
-function Plant() {
-  const leaves = Array.from({ length: 8 }, (_, index) => {
-    const angle = (index / 8) * Math.PI * 2
-    const height = 0.68 + (index % 3) * 0.09
-    const radius = 0.09 + (index % 2) * 0.05
-
-    return (
-      <mesh
-        key={index}
-        position={[Math.cos(angle) * radius, height, Math.sin(angle) * radius]}
-        rotation={[0, angle, index % 2 === 0 ? -0.55 : 0.55]}
-        scale={[0.1, 0.28, 0.045]}
-        castShadow
-      >
-        <sphereGeometry args={[1, 12, 8]} />
-        <meshStandardMaterial color={index % 2 === 0 ? '#3d754b' : '#568a52'} roughness={0.75} />
-      </mesh>
-    )
-  })
-
-  return (
-    <group position={[2, 0, 2.35]}>
-      <mesh position={[0, 0.18, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.2, 0.16, 0.36, 24]} />
-        <meshStandardMaterial color="#a95f43" roughness={0.78} />
-      </mesh>
-      <mesh position={[0, 0.36, 0]}>
-        <cylinderGeometry args={[0.22, 0.2, 0.06, 24]} />
-        <meshStandardMaterial color="#bb7656" roughness={0.72} />
-      </mesh>
-      <mesh position={[0, 0.395, 0]}>
-        <cylinderGeometry args={[0.18, 0.18, 0.02, 24]} />
-        <meshStandardMaterial color="#43392d" roughness={1} />
-      </mesh>
-      <mesh position={[0, 0.68, 0]} castShadow>
-        <cylinderGeometry args={[0.015, 0.025, 0.55, 8]} />
-        <meshStandardMaterial color="#426b3e" roughness={0.8} />
-      </mesh>
-      {leaves}
-    </group>
-  )
-}
-
 function Ceiling() {
   const lights = [-2.8, 0, 2.8].flatMap((x) =>
     [-1.5, 1.5].map((z) => [x, z] as const),
@@ -254,7 +211,7 @@ export default function Room() {
         scale={1.35}
       />
       <Desk />
-      <Plant />
+      <Model url="/models/plant.glb" position={[2, 0, 2.35]} />
       <SquatRack />
 
       {/* plyo box */}
