@@ -16,7 +16,7 @@ function CameraRig({ progress, mode }: { progress: number; mode: 'room' | 'os' }
     new THREE.Vector3(-3.4, 1.8, 6.4),
     new THREE.Vector3(-4.2, 1.45, 1.8),
     new THREE.Vector3(3.9, 1.6, 2.2),
-    new THREE.Vector3(0.4, 1.35, 3.7),
+    new THREE.Vector3(2.8, 2.1, 4.5),
     new THREE.Vector3(0, 1.05, 2.95),
   ]
   const targets = [
@@ -24,18 +24,22 @@ function CameraRig({ progress, mode }: { progress: number; mode: 'room' | 'os' }
     new THREE.Vector3(-2.7, 0.8, -0.2),
     new THREE.Vector3(-3.5, 1.05, -0.7),
     new THREE.Vector3(3.2, 1.1, -0.8),
-    new THREE.Vector3(0, 1.05, 2.2),
+    new THREE.Vector3(2.8, 1.3, -1.55),
     new THREE.Vector3(0, 1.05, 2.2),
   ]
+
+  const keyframes = [0, 0.2, 0.4, 0.58, 0.72, 1]
 
   useEffect(() => {
     position.current.setFromMatrixPosition(camera.matrixWorld)
   }, [camera])
 
   useFrame((_, delta) => {
-    const scaled = THREE.MathUtils.clamp(progress, 0, 1) * (positions.length - 1)
-    const index = Math.min(positions.length - 2, Math.floor(scaled))
-    const amount = scaled - index
+    const clampedProgress = THREE.MathUtils.clamp(progress, 0, 1)
+    const nextKeyframe = keyframes.findIndex((keyframe) => clampedProgress <= keyframe)
+    const index = Math.max(0, nextKeyframe - 1)
+    const duration = keyframes[index + 1] - keyframes[index]
+    const amount = (clampedProgress - keyframes[index]) / duration
     const eased = amount * amount * (3 - 2 * amount)
 
     let desiredPosition = positions[index].clone().lerp(positions[index + 1], eased)
