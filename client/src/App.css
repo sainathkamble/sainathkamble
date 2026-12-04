@@ -357,6 +357,44 @@ button { color: inherit; }
   color: #fff;
 }
 
+.social-links {
+  position: absolute;
+  z-index: 5;
+  left: clamp(24px, 4vw, 64px);
+  bottom: 98px;
+  display: flex;
+  gap: 9px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: rgba(255,255,255,.9);
+  text-decoration: none;
+  transition: transform .15s, background-color .15s;
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255,255,255,.18);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid #f5d18c;
+  outline-offset: 3px;
+}
+
+.social-link svg {
+  width: 19px;
+  height: 19px;
+}
+
+.leetcode-link svg { width: 20px; height: 20px; }
+.leetcode-link { color: #eee1d3; }
+
 .music-player {
   position: absolute;
   z-index: 5;
@@ -776,6 +814,7 @@ button { color: inherit; }
     bottom: 96px;
     width: 210px;
   }
+  .social-links { left: 16px; bottom: 162px; }
   .jump-button { right: 16px; bottom: 94px; }
   .theme-toggle { display: none; }
   .menu-bar { top: 10px; overflow-x: auto; }
